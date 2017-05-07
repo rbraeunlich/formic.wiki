@@ -27,6 +27,12 @@ Similar to the reason of having unique sibling keys, this rule is necessary to k
 
 To provide a better intuition of the JSON object to tree transformation, the following picture should help. It covers all of the previously presented rules.
 
+![](https://github.com/rbraeunlich/formic/blob/master/docs/simplejsontree.png)
+
+Within the code, keys and values are represented as a single node class. Therefore it might happen that nodes contain `null` as key. E.g. a character node as child of a string node does not have a key. 
+
 ## Access Path
 
 In order to apply an operation somewhere within the JSON object a path is being used internally. When an objects is being manipulated, the API requires the user to provide a JSON path. This path is simply a list of the keys within the JSON object pointing to the location where the operation should be applied. Still, this JSON path is not being used internally, because a tree requires an access path, which uses numerical indices. Therefore, _formic_ internally transforms this JSON path into an access path. The rules presented in the previous section and the tree transformations make sure that the numerical path leads to consistent results. A visulization is provided below.
+
+![](https://github.com/rbraeunlich/formic/blob/master/docs/jsontreepathinsertion.png)
